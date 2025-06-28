@@ -2793,7 +2793,7 @@
 <p><strong>top [选项]	动态查看进程。P 以 CPU 使用率排序 (默认)，M 以内存使用率排序，N 以 PID 排序，q 退出。</strong></p>
 <p><strong>netstat [选项]	查看系统网络情况，an 按一定顺序排列输出，p 显示哪个进程在调用</strong></p>
 <p><strong>chkconfig	给每个服务的各个运行级别设置自动启动 / 关闭</strong></p>
-<p><strong>ls -i:PORT	检查 PORT 端口号占用</strong></p>
+<p><strong>lsof -i:PORT	检查 PORT 端口号占用</strong></p>
 <h2 id="文件目录类"><a class="markdownIt-Anchor" href="#文件目录类">#</a> <mark>文件目录类</mark></h2>
 <p><strong>pwd	显示当前工作目录的绝对路径</strong></p>
 <p><strong>ls [选项] [目录或是文件]	-a 显示当前目录所有的文件和目录，-l 使之纵向排布</strong></p>
@@ -7527,6 +7527,20 @@
       </categories>
       <tags>
         <tag>office tool plus</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Blender学习</title>
+    <url>/2025/06/28/blender/</url>
+    <content><![CDATA[<h1 id="blender"><a class="markdownIt-Anchor" href="#blender">#</a> Blender</h1>
+<h2 id="基础控制"><a class="markdownIt-Anchor" href="#基础控制">#</a> 基础控制</h2>
+<p><img src="https://raw.githubusercontent.com/Ailzr/picBed/master/202506272228807.png" alt="01a7c336-4dd3-4754-8b16-48f746f848da"></p>
+]]></content>
+      <categories>
+        <category>兴趣爱好</category>
+      </categories>
+      <tags>
+        <tag>Blender</tag>
       </tags>
   </entry>
 </search>
