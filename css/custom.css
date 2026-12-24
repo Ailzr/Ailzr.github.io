@@ -1,7 +1,221 @@
+/* =========================================================
+ * Ailzr's Blog — Custom CSS (Butterfly)
+ * Preserves original anime sky background + refined cards
+ * & custom /projects/ showcase styles
+ * ========================================================= */
+
+:root {
+  --ailzr-surface: rgba(255, 255, 255, 0.88);
+  --ailzr-surface-solid: rgba(255, 255, 255, 0.94);
+  --ailzr-border: rgba(255, 255, 255, 0.45);
+  --ailzr-shadow: 0 8px 28px rgba(15, 34, 51, 0.08);
+  --ailzr-shadow-hover: 0 14px 36px rgba(15, 34, 51, 0.14);
+  --ailzr-ink: #0f2233;
+  --ailzr-muted: #5a6d7c;
+  --ailzr-accent: #2f6f92;
+  --ailzr-accent-soft: rgba(47, 111, 146, 0.1);
+}
+
+[data-theme='dark'] {
+  --ailzr-surface: rgba(20, 24, 32, 0.86);
+  --ailzr-surface-solid: rgba(26, 30, 40, 0.92);
+  --ailzr-border: rgba(255, 255, 255, 0.09);
+  --ailzr-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --ailzr-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --ailzr-ink: #e8eef4;
+  --ailzr-muted: #9aa7b4;
+  --ailzr-accent: #73b6d9;
+  --ailzr-accent-soft: rgba(115, 182, 217, 0.15);
+}
+
+/* Keep hero text crisp white over the original wallpaper */
+#page-header #site-info #site-title {
+  font-family: "Songti SC", "Noto Serif SC", STSong, Georgia, serif;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
+}
+
 #nav #blog-info .site-icon {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   -o-object-fit: cover;
      object-fit: cover;
+}
+
+/* Fix broken tofu icon before post headings */
+#article-container.post-content h1::before,
+#article-container.post-content h2::before,
+#article-container.post-content h3::before,
+#article-container.post-content h4::before,
+#article-container.post-content h5::before,
+#article-container.post-content h6::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Frosted glass nav bar only when scrolled */
+#page-header.nav-fixed #nav,
+#page-header.not-top-img #nav {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(15, 34, 51, 0.08);
+  box-shadow: 0 4px 20px rgba(15, 34, 51, 0.06);
+}
+
+[data-theme='dark'] #page-header.nav-fixed #nav,
+[data-theme='dark'] #page-header.not-top-img #nav {
+  background: rgba(15, 23, 32, 0.78) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Refined semi-transparent cards so background breathes through */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  background: var(--ailzr-surface) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--ailzr-border);
+  border-radius: 16px !important;
+  box-shadow: var(--ailzr-shadow) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#recent-posts > .recent-post-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ailzr-shadow-hover) !important;
+}
+
+#recent-posts > .recent-post-item:not(:first-child) {
+  margin-top: 22px;
+}
+
+#aside-content .card-widget:not(:first-child) {
+  margin-top: 18px;
+}
+
+#aside-content .card-info #card-info-btn {
+  border-radius: 999px !important;
+  background: var(--ailzr-accent) !important;
+}
+
+/* Projects showcase page (/projects/) */
+.projects-intro {
+  color: var(--ailzr-muted);
+  font-size: 0.98rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 1.2rem 0 2rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--ailzr-border);
+  background: var(--ailzr-surface-solid);
+  box-shadow: var(--ailzr-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ailzr-shadow-hover);
+  border-color: rgba(47, 111, 146, 0.25);
+}
+
+.project-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.project-card__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 1.22rem !important;
+  font-weight: 700;
+  color: var(--ailzr-ink) !important;
+}
+
+.project-card__title::before {
+  display: none !important;
+}
+
+.project-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--ailzr-accent-soft);
+  color: var(--ailzr-accent);
+  white-space: nowrap;
+}
+
+.project-badge--wip {
+  background: rgba(217, 145, 52, 0.14);
+  color: #b7741a;
+}
+
+[data-theme='dark'] .project-badge--wip {
+  color: #f0b45c;
+}
+
+.project-card__desc {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ailzr-muted);
+}
+
+.project-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.project-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--ailzr-muted);
+}
+
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  background: var(--ailzr-accent);
+  color: #ffffff !important;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.project-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  color: #ffffff !important;
+}
+
+.projects-footer-note {
+  font-size: 0.9rem;
+  color: var(--ailzr-muted);
 }
